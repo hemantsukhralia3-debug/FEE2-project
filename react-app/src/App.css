@@ -1,0 +1,57 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body, html {
+  font-family: 'Inter', sans-serif;
+  height: 100vh;
+  overflow: hidden;
+}
+
+:root {
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+.app-container.dark {
+  --sidebar-bg: #09090b;
+  --bg-surface: #121214;
+  --border-color: #27272a;
+  --text-primary: #f4f4f5;
+  --text-secondary: #a1a1aa;
+  --user-bubble: #18181b;
+  --hover-bg: #27272a;
+  background-color: #09090b;
+  color: #f4f4f5;
+}
+
+.app-container.light {
+  --sidebar-bg: #f4f4f5;
+  --bg-surface: #ffffff;
+  --border-color: #e4e4e7;
+  --text-primary: #09090b;
+  --text-secondary: #71717a;
+  --user-bubble: #e4e4e7;
+  --hover-bg: #e4e4e7;
+  background-color: #ffffff;
+  color: #09090b;
+}
+
+.app-container {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+}
+
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background-color: var(--sidebar-bg);
+  overflow: hidden;
+}
