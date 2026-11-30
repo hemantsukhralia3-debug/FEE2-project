@@ -3,8 +3,6 @@ from fastapi.middleware.cors import CORSMiddleware
 from src.chatbot3_0.api_routes import router
 
 app = FastAPI(title="Chatbot API", description="API for streaming chatbot responses", version="3.0")
-app.include_router(router, prefix="/api", tags=["chatbot"])
-
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["https://fee-2-project-5fs44sbw4-hemant-1c0a.vercel.app"],
@@ -12,6 +10,8 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+app.include_router(router, prefix="/api", tags=["chatbot"])
+
 
 @app.get("/")
 async def read_root():
