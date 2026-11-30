@@ -5,7 +5,7 @@ from src.chatbot3_0.api_routes import router
 app = FastAPI(title="Chatbot API", description="API for streaming chatbot responses", version="3.0")
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["https://fee-2-project-5fs44sbw4-hemant-1c0a.vercel.app"],
+    allow_origins=["*"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
