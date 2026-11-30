@@ -23,3 +23,7 @@ async def streaming(request: ChatRequest):
             yield f"\n[Stream Error: {str(e)}]"
 
     return StreamingResponse(response_generator(), media_type="text/plain")
+
+@router.get("/stream")
+async def stream_get():
+    return {"message": "Please use POST method to stream responses."}
