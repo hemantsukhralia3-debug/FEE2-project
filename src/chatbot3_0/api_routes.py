@@ -11,6 +11,7 @@ router = APIRouter()
 @router.post("/stream")
 async def streaming(request: ChatRequest):
     from .llm import GeminiProvider
+    print('we reached here')
 
     provider = GeminiProvider()
 
