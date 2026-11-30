@@ -88,7 +88,7 @@ export default function App() {
     setIsGenerating(true);
 
     try {
-      const response = await fetch('http://127.0.0.1:8000/api/stream', {
+      const response = await fetch('https://fee2-project.onrender.com/api/stream', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ prompt: userText, skill: currentSkill })
