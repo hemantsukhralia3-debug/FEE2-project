@@ -144,7 +144,7 @@ export default function App() {
       );
 
     } catch (error) {
-      const errorMsg = `\n[Backend connection notice: Make sure FastAPI is running at http://127.0.0.1:8000]\n`;
+      const errorMsg = `\n[Backend connection notice: Make sure FastAPI is running at https://fee2-project.onrender.com/]\n`;
       setChats(prevChats => 
         (Array.isArray(prevChats) ? prevChats : []).map(chat => {
           if (chat.id === activeChatId) {
