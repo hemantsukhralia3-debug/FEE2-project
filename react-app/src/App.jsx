@@ -88,7 +88,7 @@ export default function App() {
     setIsGenerating(true);
 
     try {
-      const response = await fetch('https://fee2-project.onrender.com/api/stream', {
+      const response = await fetch('http://127.0.0.1:8000/api/stream', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ prompt: userText, skill: currentSkill })
@@ -144,7 +144,7 @@ export default function App() {
       );
 
     } catch (error) {
-      const errorMsg = `\n[Backend connection notice: Make sure FastAPI is running at https://fee2-project.onrender.com/]\n`;
+      const errorMsg = `\n[Backend connection notice: Make sure FastAPI is running at locally]\n`;
       setChats(prevChats => 
         (Array.isArray(prevChats) ? prevChats : []).map(chat => {
           if (chat.id === activeChatId) {
