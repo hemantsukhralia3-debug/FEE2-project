@@ -7,6 +7,23 @@ import ChatBar from './components/ChatBar';
 import { streamChat } from './utils/streamClient';
 import { createChat, getSession, loadChats, loadTheme, logOut, saveChats, saveTheme } from './utils/storage';
 
+const FAIL_TEXT = 'The assistant could not answer.';
+
+// Messages are always added in pairs (question, reply). Keep only the finished pairs,
+// so the backend gets a clean back-and-forth to give the model its memory.
+function buildHistory(messages) {
+  const history = [];
+  for (let i = 0; i + 1 < messages.length; i += 2) {
+    const question = messages[i];
+    const reply = messages[i + 1];
+    if (reply.content && reply.content !== FAIL_TEXT) {
+      history.push({ role: 'user', content: question.content });
+      history.push({ role: 'assistant', content: reply.content });
+    }
+  }
+  return history.slice(-20); // last 10 pairs is plenty
+}
+
 export default function App() {
   // ---- state ----
   const [user, setUser] = useState(getSession);                       // null when logged out
@@ -88,6 +105,7 @@ export default function App() {
   // ---- sending a message ----
   const sendMessage = async (text) => {
     const chatId = activeChat.id;
+    const history = buildHistory(activeChat.messages); // taken BEFORE the new pair is added
     const stamp = Date.now();
     const userMsg = { id: `u${stamp}`, role: 'user', content: text };
     const replyMsg = { id: `a${stamp}`, role: 'assistant', content: '' };
@@ -110,10 +128,10 @@ export default function App() {
     setError('');
     try {
       // 3. stream: every chunk calls setReplyText with the text so far
-      await streamChat({ prompt: text, skill, onChunk: setReplyText });
-    } catch {
-      setReplyText('The assistant could not answer.');
-      setError('Cannot reach the backend at http://127.0.0.1:8000. Start the FastAPI server, then retry.');
+      await streamChat({ prompt: text, skill, history, onChunk: setReplyText });
+    } catch (err) {
+      setReplyText(FAIL_TEXT);
+      setError(err.message); // streamClient already wrote a readable message
       setFailedPrompt(text);
     }
     setIsGenerating(false);

@@ -3,7 +3,7 @@ import { logIn, signUp } from '../utils/storage';
 
 const BENEFITS = [
   ['Answers appear as they are written', 'Replies stream in live, with formatted text and copyable code.'],
-  ['Looks things up for you', 'Wikipedia, current weather and time are available in every mode.'],
+  ['Looks things up for you', 'Wikipedia lookups and live weather are available in every mode.'],
   ['Three modes', 'General, Creative or Coding. Switch whenever the task changes.'],
   ['Your chats stay yours', 'Each account has its own history, saved in this browser.'],
 ];

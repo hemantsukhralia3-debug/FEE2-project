@@ -43,14 +43,15 @@ export default function Landing({ user, theme, onToggleTheme, onLogin, onOpenCha
         <section>
           <h2>The backend</h2>
           <p>
-            One endpoint, <code>POST /api/stream</code>, receives <code>{'{ prompt, skill }'}</code>.
-            It builds a system prompt for the chosen mode, lets Gemini call tools (Wikipedia search,
-            current weather and time), and streams the text back as it is produced.
+            One endpoint, <code>POST /api/stream</code>, receives <code>{'{ prompt, skill, history }'}</code>, where <code>history</code> is the earlier
+            questions and answers of the chat, so the model remembers the conversation.
+            It builds a system prompt for the chosen mode, lets Gemini call tools (Wikipedia search
+            and live weather from Open-Meteo), and streams the text back as it is produced.
           </p>
           <dl className="plain-list">
-            <div><dt>General</dt><dd>Everyday questions and summaries.</dd></div>
-            <div><dt>Creative</dt><dd>Stories and drafts. Uses a higher temperature (0.9).</dd></div>
-            <div><dt>Coding</dt><dd>Writing, fixing and explaining code.</dd></div>
+            <div><dt>General</dt><dd>Everyday questions and summaries. Temperature 0.7.</dd></div>
+            <div><dt>Creative</dt><dd>Stories and drafts. Highest temperature (1.0), so the writing varies more.</dd></div>
+            <div><dt>Coding</dt><dd>Writing, fixing and explaining code. Lowest temperature (0.2), for precise answers.</dd></div>
           </dl>
         </section>
 
@@ -58,7 +59,7 @@ export default function Landing({ user, theme, onToggleTheme, onLogin, onOpenCha
           <h2>What happens when you press Send</h2>
           <ol>
             <li><code>ChatBar</code> passes the text and the chosen mode up to <code>App</code>.</li>
-            <li><code>App</code> adds your message and an empty reply to the active chat.</li>
+            <li><code>App</code> adds your message and an empty reply to the active chat, and collects the earlier finished answers as <code>history</code>.</li>
             <li><code>streamClient</code> posts to FastAPI and reads the response with <code>getReader()</code>.</li>
             <li>Every chunk replaces the text of the empty reply, so the answer grows on screen.</li>
             <li>The chat list is saved to <code>localStorage</code> under your own key.</li>
